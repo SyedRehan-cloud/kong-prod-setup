@@ -1,0 +1,5 @@
+pg_primary_host: "10.0.0.1"
+pg_secondary_host: "10.0.0.2"
+pg_user: "kong"
+pg_db: "kong"
+backup_path: "/tmp/kong_backup.sql"

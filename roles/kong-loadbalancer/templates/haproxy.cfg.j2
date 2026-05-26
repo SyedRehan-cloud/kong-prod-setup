@@ -1,0 +1,7 @@
+frontend kong_frontend
+    bind *:80
+    bind *:443 ssl crt /etc/ssl/private/kong.pem
+
+    redirect scheme https if !{ ssl_fc }
+
+    default_backend kong_backend

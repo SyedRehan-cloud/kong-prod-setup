@@ -1,0 +1,24 @@
+# =========================
+# DATABASE BACKUP
+# =========================
+
+- name: Backup Kong database
+  ansible.builtin.shell: |
+    pg_dump -h {{ pg_primary_host }} -U {{ pg_user }} {{ pg_db }} > {{ backup_path }}
+
+# =========================
+# COPY TO DR NODE
+# =========================
+
+- name: Copy backup to secondary
+  ansible.builtin.copy:
+    src: "{{ backup_path }}"
+    dest: "{{ backup_path }}"
+
+# =========================
+# RESTORE (DR FAILOVER)
+# =========================
+
+- name: Restore on DR node
+  ansible.builtin.shell: |
+    psql -h {{ pg_secondary_host }} -U {{ pg_user }} {{ pg_db }} < {{ backup_path }}

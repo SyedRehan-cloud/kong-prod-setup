@@ -1,0 +1,8 @@
+kong_role: "data_plane"   # control_plane OR data_plane
+
+kong_cp_url: "https://kong-cp.internal:8005"
+kong_cluster_cert: "/etc/kong/cluster.crt"
+kong_cluster_key: "/etc/kong/cluster.key"
+
+kong_admin_listen: "0.0.0.0:8001"
+kong_proxy_listen: "0.0.0.0:8000"

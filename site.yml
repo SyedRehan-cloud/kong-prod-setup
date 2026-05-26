@@ -1,0 +1,80 @@
+# =========================
+# CORE INSTALLATION (ALL KONG NODES)
+# =========================
+- name: Kong Core
+  hosts: kong_all
+  become: yes
+  roles:
+    - kong-core
+
+# =========================
+# HYBRID CONTROL PLANE
+# =========================
+- name: Kong Control Plane
+  hosts: kong_cp
+  become: yes
+  roles:
+    - kong-hybrid-control
+
+# =========================
+# HYBRID DATA PLANE
+# =========================
+- name: Kong Data Plane
+  hosts: kong_dp
+  become: yes
+  roles:
+    - kong-hybrid-data
+
+# =========================
+# PLUGINS (ONLY CP usually, but safe on all)
+# =========================
+- name: Kong Plugins
+  hosts: kong_cp
+  become: yes
+  roles:
+    - kong-plugins
+
+# =========================
+# SECURITY HARDENING
+# =========================
+- name: Kong Security
+  hosts: kong_cp
+  become: yes
+  roles:
+    - kong-security
+
+# =========================
+# MONITORING
+# =========================
+- name: Monitoring
+  hosts: kong_all
+  become: yes
+  roles:
+    - kong-monitoring
+
+# =========================
+# LOAD BALANCER
+# =========================
+- name: HAProxy Load Balancer
+  hosts: lb
+  become: yes
+  roles:
+    - kong-loadbalancer
+
+# =========================
+# DR BACKUP (run from CP)
+# =========================
+- name: DR Backup
+  hosts: kong_cp
+  become: yes
+  roles:
+    - kong-dr
+
+# =========================
+# SSL HARDENING
+# =========================
+- name: SSL Setup
+  hosts: kong_all
+  become: yes
+  roles:
+    - kong-ssl

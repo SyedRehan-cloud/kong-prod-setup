@@ -1,0 +1,8 @@
+kong_oidc_issuer: "https://accounts.google.com"
+kong_jwt_algorithm: "RS256"
+kong_jwt_key_claim: "iss"
+
+kong_rate_limit_minute: 100
+kong_rate_limit_hour: 1000
+
+kong_basic_auth_enabled: true

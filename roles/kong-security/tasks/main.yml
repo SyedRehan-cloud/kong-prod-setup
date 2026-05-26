@@ -1,0 +1,53 @@
+# =========================
+# JWT HARDENING
+# =========================
+
+- name: Enable JWT plugin with strict validation
+  ansible.builtin.uri:
+    url: "http://{{ ansible_host }}:8001/services/{{ kong_service_name }}/plugins"
+    method: POST
+    body:
+      name: jwt
+      config:
+        key_claim_name: "{{ kong_jwt_key_claim }}"
+        algorithm: "{{ kong_jwt_algorithm }}"
+        claims_to_verify:
+          - exp
+          - iss
+    body_format: json
+    status_code: [201, 409]
+
+# =========================
+# OIDC (OpenID Connect)
+# =========================
+
+- name: Enable OIDC plugin
+  ansible.builtin.uri:
+    url: "http://{{ ansible_host }}:8001/services/{{ kong_service_name }}/plugins"
+    method: POST
+    body:
+      name: oidc
+      config:
+        issuer: "{{ kong_oidc_issuer }}"
+        bearer_only: "yes"
+        client_id: "kong-client"
+        client_secret: "CHANGE_ME"
+    body_format: json
+    status_code: [201, 409]
+
+# =========================
+# GLOBAL RATE LIMIT HARDENING
+# =========================
+
+- name: Enable strict rate limiting
+  ansible.builtin.uri:
+    url: "http://{{ ansible_host }}:8001/services/{{ kong_service_name }}/plugins"
+    method: POST
+    body:
+      name: rate-limiting
+      config:
+        minute: "{{ kong_rate_limit_minute }}"
+        hour: "{{ kong_rate_limit_hour }}"
+        policy: redis
+    body_format: json
+    status_code: [201, 409]

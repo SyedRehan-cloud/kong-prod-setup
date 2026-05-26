@@ -1,0 +1,5 @@
+kong_cluster_cert: /etc/kong/cluster.crt
+kong_cluster_key: /etc/kong/cluster.key
+kong_admin_listen: "0.0.0.0:8001"
+kong_proxy_listen: "off"
+kong_cluster_listen: "0.0.0.0:8005"

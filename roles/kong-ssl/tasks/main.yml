@@ -1,0 +1,17 @@
+- name: Create SSL directory
+  file:
+    path: /etc/kong/ssl
+    state: directory
+
+- name: Copy certificates
+  copy:
+    src: files/
+    dest: /etc/kong/ssl/
+
+- name: Enable TLS in Kong config
+  copy:
+    dest: /etc/kong/kong.conf
+    content: |
+      proxy_listen = 0.0.0.0:8443 ssl
+      ssl_cert = /etc/kong/ssl/kong.crt
+      ssl_cert_key = /etc/kong/ssl/kong.key

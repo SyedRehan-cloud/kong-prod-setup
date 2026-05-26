@@ -1,0 +1,11 @@
+- name: Enable Kong service
+  ansible.builtin.systemd:
+    name: kong
+    enabled: yes
+    state: started
+
+- name: Wait for Kong Admin API
+  ansible.builtin.wait_for:
+    host: 127.0.0.1
+    port: 8001
+    timeout: 120

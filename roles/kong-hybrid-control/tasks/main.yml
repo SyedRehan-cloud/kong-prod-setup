@@ -1,0 +1,32 @@
+- name: Create /etc/kong directory
+  ansible.builtin.file:
+    path: /etc/kong
+    state: directory
+    mode: '0755'
+
+- name: Copy cluster certificate
+  ansible.builtin.copy:
+    src: cluster.crt
+    dest: "{{ kong_cluster_cert }}"
+
+- name: Copy cluster key
+  ansible.builtin.copy:
+    src: cluster.key
+    dest: "{{ kong_cluster_key }}"
+
+- name: Configure Kong Control Plane
+  ansible.builtin.copy:
+    dest: /etc/kong/kong.conf
+    content: |
+      role = control_plane
+      cluster_listen = {{ kong_cluster_listen }}
+      cluster_cert = {{ kong_cluster_cert }}
+      cluster_cert_key = {{ kong_cluster_key }}
+      admin_listen = {{ kong_admin_listen }}
+      proxy_listen = {{ kong_proxy_listen }}
+
+- name: Start Kong service
+  ansible.builtin.systemd:
+    name: kong
+    enabled: yes
+    state: started

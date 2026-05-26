@@ -1,0 +1,6 @@
+kong_cp_url: "https://18.221.107.80:8005"
+
+kong_admin_url: "http://18.221.107.80:8001"
+
+kong_cluster_cert: /etc/kong/cluster.crt
+kong_cluster_key: /etc/kong/cluster.key

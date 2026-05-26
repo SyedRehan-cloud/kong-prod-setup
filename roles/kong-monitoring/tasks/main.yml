@@ -1,0 +1,11 @@
+- name: Install Grafana
+  apt:
+    name: grafana
+    state: present
+    update_cache: yes
+
+- name: Enable Grafana
+  systemd:
+    name: grafana-server
+    enabled: yes
+    state: started

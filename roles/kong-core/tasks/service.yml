@@ -1,0 +1,5 @@
+- name: Enable Kong service
+  systemd:
+    name: kong
+    enabled: yes
+    state: started

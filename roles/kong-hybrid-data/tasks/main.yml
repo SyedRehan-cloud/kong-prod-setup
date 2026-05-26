@@ -1,0 +1,13 @@
+- name: Configure Kong Data Plane
+  ansible.builtin.copy:
+    dest: /etc/kong/kong.conf
+    content: |
+      role = data_plane
+      database = off
+
+      cluster_control_plane = {{ kong_cp_url }}
+      cluster_cert = {{ kong_cluster_cert }}
+      cluster_cert_key = {{ kong_cluster_key }}
+
+      proxy_listen = 0.0.0.0:8000
+      admin_listen = 0.0.0.0:8001

@@ -1,0 +1,46 @@
+- name: Wait for Kong Admin API
+  ansible.builtin.wait_for:
+    host: "{{ ansible_host }}"
+    port: 8001
+    timeout: 120
+
+- name: Create Service
+  ansible.builtin.uri:
+    url: "http://{{ ansible_host }}:8001/services"
+    method: POST
+    body:
+      name: "{{ kong_service_name }}"
+      url: "{{ kong_upstream_url }}"
+    body_format: json
+    status_code: [201, 409]
+
+- name: Create Route
+  ansible.builtin.uri:
+    url: "http://{{ ansible_host }}:8001/services/{{ kong_service_name }}/routes"
+    method: POST
+    body:
+      paths:
+        - "{{ kong_route_path }}"
+    body_format: json
+    status_code: [201, 409]
+
+- name: Enable Rate Limiting
+  ansible.builtin.uri:
+    url: "http://{{ ansible_host }}:8001/services/{{ kong_service_name }}/plugins"
+    method: POST
+    body:
+      name: rate-limiting
+      config:
+        minute: 100
+        policy: local
+    body_format: json
+    status_code: [201, 409]
+
+- name: Enable Prometheus
+  ansible.builtin.uri:
+    url: "http://{{ ansible_host }}:8001/plugins"
+    method: POST
+    body:
+      name: prometheus
+    body_format: json
+    status_code: [201, 409]
